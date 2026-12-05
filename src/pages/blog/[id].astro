@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content, remarkPluginFrontmatter } = await render(post);
+const { title, description, date, category, tags, cover } = post.data;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const coverSrc = cover && cover.startsWith('/') ? `${base}${cover}` : cover;
+const fecha = date.toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title={title} description={description} image={coverSrc} type="article">
+  <article>
+    <header class="post-head narrow">
+      <span class="eyebrow">{category ? `${category} · ` : ''}{fecha}</span>
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+      {tags.length > 0 && <div class="tags">{tags.map((t) => <span class="tag">{t}</span>)}</div>}
+    </header>
+    {coverSrc && <figure class="post-cover"><img src={coverSrc} alt="" /></figure>}
+    <div class="narrow prose"><Content /></div>
+    <div class="narrow"><a class="back" href={`${base}/`}>← Todas las entradas</a></div>
+  </article>
+</Base>

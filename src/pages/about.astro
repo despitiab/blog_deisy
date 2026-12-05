@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+<Base title="Sobre mí" description={`Quién escribe en ${SITE.title}.`}>
+  <header class="post-head narrow">
+    <span class="eyebrow">Sobre mí</span>
+    <h1>Hola, soy {SITE.author}</h1>
+  </header>
+  <div class="narrow prose">
+    <p>Escribe aquí una presentación breve: quién eres, de qué trata el blog y qué puede esperar quien te lee.</p>
+    <p>Edita este texto en <code>src/pages/about.astro</code>.</p>
+  </div>
+</Base>

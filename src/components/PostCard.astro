@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { post: CollectionEntry<'posts'> }
+const { post } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { title, description, date, category, cover } = post.data;
+const coverSrc = cover && cover.startsWith('/') ? `${base}${cover}` : cover;
+const fecha = date.toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<a class="card" href={`${base}/blog/${post.id}/`}>
+  <div class="thumb">{coverSrc && <img src={coverSrc} alt="" loading="lazy" />}</div>
+  <span class="meta">{category ? `${category} · ` : ''}{fecha}</span>
+  <h2>{title}</h2>
+  <p>{description}</p>
+</a>

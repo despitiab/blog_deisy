@@ -1,0 +1,49 @@
+# Configuración de Pages CMS (https://pagescms.org)
+# Entra con tu cuenta de GitHub, elige este repo y verás "Entradas" y "Ajustes".
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: posts
+    label: Entradas
+    type: collection
+    path: src/content/posts
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: description
+        label: Descripción corta (aparece en tarjetas y buscadores)
+        type: text
+        required: true
+      - name: date
+        label: Fecha
+        type: date
+        required: true
+      - name: category
+        label: Categoría
+        type: string
+      - name: tags
+        label: Etiquetas
+        type: string
+        list: true
+      - name: cover
+        label: Imagen de portada
+        type: image
+      - name: draft
+        label: Borrador (no se publica)
+        type: boolean
+        default: false
+      - name: body
+        label: Contenido
+        type: rich-text
