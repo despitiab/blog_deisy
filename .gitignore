@@ -1,5 +1,23 @@
+# Dependencias y archivos generados
 node_modules/
 dist/
 .astro/
-.DS_Store
+
+# Configuración local de herramientas (no es código del proyecto)
+.claude/
+.vscode/
+.idea/
+
+# Variables de entorno y secretos
 .env
+.env.*
+!.env.example
+
+# Registros y cachés
+*.log
+npm-debug.log*
+.cache/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
