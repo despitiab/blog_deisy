@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { tocHeadings } from '../../lib/toc';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
@@ -8,7 +9,8 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content, remarkPluginFrontmatter } = await render(post);
+const { Content, headings } = await render(post);
+const toc = tocHeadings(headings);
 const { title, description, date, category, tags, cover } = post.data;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const coverSrc = cover && cover.startsWith('/') ? `${base}${cover}` : cover;
@@ -16,14 +18,22 @@ const fecha = date.toLocaleDateString('es', { day: 'numeric', month: 'long', yea
 ---
 <Base title={title} description={description} image={coverSrc} type="article">
   <article>
-    <header class="post-head narrow">
+    <header class="post-head"><div class="narrow">
       <span class="eyebrow">{category ? `${category} · ` : ''}{fecha}</span>
       <h1>{title}</h1>
       <p class="lede">{description}</p>
       {tags.length > 0 && <div class="tags">{tags.map((t) => <span class="tag">{t}</span>)}</div>}
-    </header>
+    </div></header>
     {coverSrc && <figure class="post-cover"><img src={coverSrc} alt="" /></figure>}
-    <div class="narrow prose"><Content /></div>
+    <div class:list={['article-layout', toc.length > 0 && 'has-toc']}>
+      {toc.length > 0 && (
+        <aside class="toc" aria-label="Contenido del artículo">
+          <strong>En esta entrada</strong>
+          {toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
+        </aside>
+      )}
+      <div class="prose"><Content /></div>
+    </div>
     <div class="narrow"><a class="back" href={`${base}/`}>← Todas las entradas</a></div>
   </article>
 </Base>
